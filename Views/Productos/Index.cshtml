@@ -6,25 +6,47 @@
 
 <h2>Lista de Productos</h2>
 
+<p>
+    <a asp-action="Crear" class="btn btn-success">
+        Nuevo Producto
+    </a>
+</p>
+
 <table class="table table-bordered table-striped">
+
     <thead>
+
         <tr>
-            <th>Id</th>
+
+            <th>ID</th>
+
             <th>Nombre</th>
+
             <th>Precio</th>
+
             <th>Cantidad</th>
+
         </tr>
+
     </thead>
 
     <tbody>
+
         @foreach (var producto in Model)
         {
             <tr>
+
                 <td>@producto.Id</td>
+
                 <td>@producto.Nombre</td>
+
                 <td>@producto.Precio</td>
+
                 <td>@producto.Cantidad</td>
+
             </tr>
         }
+
     </tbody>
+
 </table>

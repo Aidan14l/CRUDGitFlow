@@ -15,5 +15,20 @@ namespace CRUDGitFlow.Controllers
         {
             return View(productos);
         }
+
+        public IActionResult Crear()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult Crear(Producto producto)
+        {
+            producto.Id = productos.Max(p => p.Id) + 1;
+
+            productos.Add(producto);
+
+            return RedirectToAction("Index");
+        }
     }
 }
